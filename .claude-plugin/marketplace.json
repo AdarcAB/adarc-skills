@@ -1,0 +1,14 @@
+{
+  "name": "adarc",
+  "description": "Skills for solution and integration architects, from Adarc AB.",
+  "owner": {
+    "name": "Adarc AB"
+  },
+  "plugins": [
+    {
+      "name": "adarc-architecture",
+      "source": "./",
+      "description": "A living solution architecture document (SAD), and design decisions for integrations based on the integration cube."
+    }
+  ]
+}
