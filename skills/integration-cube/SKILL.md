@@ -1,6 +1,6 @@
 ---
 name: integration-cube
-description: Decision and design support for system integrations, based on the integration cube - master or transaction data, internal or external party, primary or supporting process. Use it whenever someone designs, chooses technology for, compares, reviews or troubleshoots the design of an integration between systems, asks whether to use an API, queue, events, files, EDI, webhooks, ETL or an integration platform, or wants an overview or strategy for many integrations, even if they never mention the cube. Also for Swedish requests about integrationer, integrationskuben, integrationsplattform and val av integrationsteknik.
+description: Decision and design support for system integrations, based on the integration cube - master or transaction data, internal or external party, primary or supporting process. Use it whenever someone designs, chooses technology for, compares or reviews the design of an integration between systems, asks whether to use an API, queue, events, files, EDI, webhooks, ETL or an integration platform, or wants an overview or strategy for many integrations, even if they never mention the cube. Also for Swedish requests about integrationer, integrationskuben, integrationsplattform and val av integrationsteknik.
 ---
 
 # The integration cube
@@ -8,6 +8,8 @@ description: Decision and design support for system integrations, based on the i
 Most integrations go wrong because they are treated alike. A nightly product catalogue and a customer order may travel between the same two systems and still need opposite designs. The cube separates them with three questions. The answers give eight cases with different needs, and each integration gets its own choice of technology.
 
 No single platform suits all eight. When everything is built in the same tool, much of it ends up mediocre. A shared platform can still be right, since every extra technology must also be maintained, but it should be chosen for reasons and not by default.
+
+The user is an architect, or someone doing an architect's work. The result is a design with reasons: how the integration should work, and why. Stop there. Do not write code, mappings or configuration unless the user asks for it separately. Discuss the design with the user along the way, since they know the organisation and you do not.
 
 Write in the language the user writes in.
 
@@ -31,7 +33,7 @@ How to decide in doubtful cases:
 
 ### 1. Understand the flow
 
-Find out what is sent, from where to where, what starts it, and which business event it serves. Read existing material first. Then ask only for what is missing and matters for the choice, a few questions at a time:
+Find out what is sent, from where to where, what starts it, and which business event it serves. Read any material the user has given. Then ask only for what is missing and matters for the choice, a few questions at a time:
 
 - How much and how often, on a normal day and at peak?
 - How old may the information be when it is used?
@@ -68,7 +70,7 @@ Be neutral about products. Name one when the user has it, asks for it, or needs 
 
 ### 5. Write it down
 
-Use `assets/integration-decision.md` for one integration. Leave out headings that add nothing. End with what would make you change your mind, since that is what the next person needs to know.
+Use `assets/integration-decision.md` for one integration. Aim for one page, since a decision that nobody reads through is not a decision. Leave out headings that add nothing, and write only what is specific to this integration: that failed runs are retried and traffic is encrypted goes without saying. Put at most five open questions, the ones that could change the design. Do not add a time plan or project steps unless the user asks for them; the design may state an order when the order is part of the design. End with what would make you change your mind, since that is what the next person needs to know.
 
 If there is a solution architecture document, update its integration table too.
 

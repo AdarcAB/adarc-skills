@@ -1,6 +1,6 @@
 # Adarc skills for architects
 
-Two skills for Claude that support the work of solution and integration architects. They come from [Adarc AB](https://adarc-web.onrender.com), an IT architecture company in Gothenburg, Sweden.
+Two skills for Claude that support the work of solution and integration architects. They help with documents, decisions and design, and leave the building to others. They come from [Adarc AB](https://adarc-web.onrender.com), an IT architecture company in Gothenburg, Sweden.
 
 | Skill | What it does |
 |---|---|
@@ -33,7 +33,7 @@ Ask in your own words, in any language:
 
 - "Start a SAD for replacing our HR system. My notes are in `notes/`."
 - "Update the SAD with what we decided in this meeting."
-- "Which parts of the SAD no longer match the code?"
+- "Which open questions in the SAD must be answered before the steering group meets?"
 - "How should we send price changes to our 40 resellers?"
 - "Here is a list of our integrations. Which ones are built in the wrong way?"
 

@@ -2,7 +2,7 @@
 
 A menu, not a checklist. Take the model that answers the reader's question, and leave the rest.
 
-The rows follow the levels in the EA Wave Model: contextual (steering group), conceptual (product owner), logical (architect) and physical, called implementation in the model (developer). Work tends to move diagonally, from why to with what and from business to technology, and to come back several times.
+The rows follow the levels in the EA Wave Model: contextual (steering group), conceptual (product owner), logical (architect) and physical, called implementation in the model (developer). On the physical level, include only what the architect needs to decide or hand over. The rest belongs to those who build. Work tends to move diagonally, from why to with what and from business to technology, and to come back several times.
 
 ## Business
 
@@ -20,7 +20,7 @@ The rows follow the levels in the EA Wave Model: contextual (steering group), co
 | Contextual | Which information can the business not do without? | Information areas with owners, information classification |
 | Conceptual | What do the terms mean? | Concept model, glossary, split into master and transaction data |
 | Logical | Which facts exist, and how are they identified? | Logical data model, state diagram, rules for keys and data quality |
-| Physical | How is it stored and sent? | Database schema, JSON or XML schema, field mapping, migration plan |
+| Physical | What must be fixed before anyone builds? | Agreed message format, principles for mapping, migration plan |
 
 ## Application
 
@@ -29,7 +29,7 @@ The rows follow the levels in the EA Wave Model: contextual (steering group), co
 | Contextual | Which systems are affected, and where is the boundary? | System context diagram (C4 level 1), system list with owner and lifecycle |
 | Conceptual | Which system is responsible for what? | System map, integration map, matrix of systems and capabilities |
 | Logical | What do the systems promise each other? | Container diagram (C4 level 2), sequence diagram, API contract, integration pattern |
-| Physical | How is it built? | Components, code structure, configuration, tests |
+| Physical | What must those who build know? | Choice of product or service, division into deliveries, decisions with reasons (ADR) |
 
 ## Technology
 
@@ -38,7 +38,7 @@ The rows follow the levels in the EA Wave Model: contextual (steering group), co
 | Contextual | What is already decided? | Principles, approved technology, contracts and operating responsibility |
 | Conceptual | Which kind of hosting, and how is it divided? | Hosting model, zones, recovery goals |
 | Logical | How do traffic, access and failover work? | Network diagram, deployment diagram, capacity and cost estimate |
-| Physical | With what, exactly? | Infrastructure as code, pipeline, monitoring and runbook |
+| Physical | With what? | Chosen services and service levels, environments, requirements on deployment and monitoring |
 
 ## Security
 
