@@ -1,6 +1,6 @@
 {
   "name": "adarc-architecture",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Skills for solution and integration architects: a living solution architecture document (SAD), and design decisions for integrations based on the integration cube.",
   "author": { "name": "Adarc AB" },
   "license": "MIT"

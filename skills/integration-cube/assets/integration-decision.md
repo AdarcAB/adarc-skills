@@ -39,10 +39,19 @@
 <The chosen option and the main reason.>
 
 - **Pattern and direction:** <...>
-- **Errors:** <retries, duplicates, order, reconciliation, manual handling>
+- **Errors:** <retries, how duplicates are recognised, reconciliation, manual handling>
 - **Security and contract:** <identity, personal data, versions, agreement>
 - **Monitoring:** <what is alerted on, to whom, and how silence is noticed>
 - **Technology:** <...>
+
+**When it goes wrong**
+
+| What happens | Result |
+|---|---|
+| The same message arrives twice | <...> |
+| A message is lost | <...> |
+| Messages arrive in the wrong order | <...> |
+| The receiver is down for four hours | <...> |
 
 ## Open questions
 

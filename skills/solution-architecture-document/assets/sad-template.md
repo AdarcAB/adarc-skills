@@ -104,6 +104,15 @@
 |---|---|---|---|---|---|
 | NFR-01 | <...> | <...> | <...> | <...> | <...> |
 
+<!-- sad:transition -->
+## From current to target state
+
+<Remove this part, with its marker, if the change is a single switch.>
+
+| Step | What works, and for whom | Who owns the information | Way back |
+|---|---|---|---|
+| <...> | <...> | <...> | <...> |
+
 <!-- sad:decisions -->
 ## Decisions, open questions and changes
 

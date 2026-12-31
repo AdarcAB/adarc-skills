@@ -34,7 +34,7 @@ def check(text):
 
     for i, (name, _, end) in enumerate(found):
         stop = found[i + 1][1] if i + 1 < len(found) else len(text)
-        if "." not in name and name != "summary":
+        if "." not in name and name not in ("summary", "transition"):
             continue
         body = re.sub(r"^#+ .*$", "", text[end:stop], flags=re.M).strip()
         if not PLACEHOLDER.sub("", body).strip(" \n|-*:"):
@@ -55,7 +55,16 @@ def check(text):
     for i in sorted(set(ID.findall(prose)) - set(defined)):
         errors.append(f"ID used but not defined: {i}")
 
-    questions = re.findall(r"^\|\s*(Q-\d+)\s*\|\s*([^|]*)\|.*$", prose, re.M)
+    questions = []
+    for row in re.findall(r"^\|\s*(Q-\d+\s*\|.*)\|\s*$", prose, re.M):
+        cells = [c.strip() for c in row.split("|")]
+        questions.append((cells[0], cells[1], cells[-1]))
+
+    # The change log is the only table that starts its rows with a date
+    head = re.findall(r"\b\d{4}-\d\d-\d\d\b", prose[:found[0][1]] if found else "")
+    log = re.findall(r"^\|\s*(\d{4}-\d\d-\d\d)\s*\|", prose, re.M)
+    if head and log and max(head) < max(log):
+        warnings.append(f"The document says {max(head)} but the change log has {max(log)}")
     tbd = len(re.findall(r"\bTBD\b", prose))
     if tbd and not questions:
         warnings.append(f"{tbd} TBD in the text but no rows under open questions")
@@ -81,7 +90,7 @@ def main():
             print("\n".join(f"  - {r}" for r in rows))
     if questions:
         print("Questions and assumptions in the document:")
-        print("\n".join(f"  - {i}: {q.strip()}" for i, q in questions))
+        print("\n".join(f"  - {i} [{status}]: {q}" for i, q, status in questions))
     print(f"{len(errors)} errors, {len(warnings)} warnings, {len(questions)} questions, {tbd} TBD")
     return 1 if errors else 0
 

@@ -23,15 +23,28 @@ Write in the language the user writes in.
 
 How to decide in doubtful cases:
 
-- **Data:** does the message describe how something *is*, or something that *happened*? If a missed message is repaired by the next full load, it behaves as master data. If it is lost for good, it behaves as transaction data. A stock balance describes a state but changes constantly; treat it by how it is used.
+- **Data:** does the message describe how something *is*, or something that *happened*? If a missed message is repaired by the next one, it behaves as master data. If it is lost for good, it behaves as transaction data. Stock can be either: "there are 14 left" repairs itself, "3 were sold" does not. Which of them to send is a design choice, and often the most important one.
 - **Party:** who can change the other side, and how fast? A SaaS product that you configure is internal in terms of ownership, but its API is somebody else's and changes on their schedule. Note both.
 - **Process:** what happens in the business within an hour if it stops? Payroll is a supporting process most of the month and critical on one day. Note such dates.
+
+**When the answer varies, design for the hard moment and pay for the normal one.** Ask what the few critical days need, and whether people can cover them by hand, before giving the whole year the highest level.
 
 **Split mixed flows.** An order message that also creates the customer is two integrations in one message. Classify them separately. They can still travel together, but then that is a decision and not an accident.
 
 ## How to work
 
-### 1. Understand the flow
+### 1. Ask whether it is needed
+
+The cheapest integration is the one that is never built. Before designing, check whether:
+
+- the work could be done in the system that already has the information
+- a person can do it, because it is rare and small
+- the information already flows somewhere, and a second copy would only compete with it
+- the real problem is that nobody owns the information, or that two systems do the same job. An integration then hides the problem and makes it permanent.
+
+If one of these holds, say so first, even though the user asked for a design. If none does, go on without a comment.
+
+### 2. Understand the flow
 
 Find out what is sent, from where to where, what starts it, and which business event it serves. Read any material the user has given. Then ask only for what is missing and matters for the choice, a few questions at a time:
 
@@ -44,17 +57,17 @@ Find out what is sent, from where to where, what starts it, and which business e
 
 If answers are missing, continue with stated assumptions. Do not invent volumes or system capabilities. Look them up in the documentation, or mark them as unknown.
 
-### 2. Place it in the cube
+### 3. Place it in the cube
 
 State the three answers with one reason each. If one is uncertain, say what would change with the other answer. Often nothing does, and then the uncertainty does not matter.
 
-### 3. Read the case
+### 4. Read the case
 
 Read the matching case in `references/cases.md`: typical design, what needs extra thought, and common mistakes. For what separates the two sides of a dimension, see `references/dimensions.md`.
 
 The case is a starting point. Facts about this integration outweigh it: a real-time need, a huge volume, a system that can only deliver files, or a legal requirement.
 
-### 4. Choose the design
+### 5. Choose the design
 
 Choose in this order, since the later choices depend on the earlier ones:
 
@@ -66,9 +79,13 @@ Choose in this order, since the later choices depend on the earlier ones:
 
 `references/patterns.md` compares patterns and lists what each one needs in order to be safe. Compare at least two realistic options, including the simplest one that could work. "Keep it as it is" is an option when something already exists.
 
+Then walk through the chosen design with one real message: it is sent twice, it is lost, it arrives after the message that cancels it, and the receiver is down for four hours. Say what happens each time. Most weak designs fail here, on paper, where it is cheap.
+
+If an AI agent will call the integration, or read what it carries, see the last section of `references/patterns.md`.
+
 Be neutral about products. Name one when the user has it, asks for it, or needs a concrete example, and check current facts about limits and prices instead of relying on memory.
 
-### 5. Write it down
+### 6. Write it down
 
 Use `assets/integration-decision.md` for one integration. Aim for one page, since a decision that nobody reads through is not a decision. Leave out headings that add nothing, and write only what is specific to this integration: that failed runs are retried and traffic is encrypted goes without saying. Put at most five open questions, the ones that could change the design. Do not add a time plan or project steps unless the user asks for them; the design may state an order when the order is part of the design. End with what would make you change your mind, since that is what the next person needs to know.
 
@@ -83,12 +100,13 @@ For an overview or a strategy, classify all of them in one table before designin
 
 Then look for what the table shows:
 
+- **Shape.** Count the integrations in each of the eight cases. The count says more about which platform is needed than any product comparison does.
 - **Clusters.** Cases with many integrations justify a shared solution. Cases with one or two rarely do.
 - **Mismatches.** Transaction data in nightly files, master data through point-to-point calls, or supporting flows with expensive real-time operation.
 - **Unclear ownership.** The same master data sent from several systems.
 - **Platform fit.** Which cases does the current platform handle well, and which are forced into it? Suggest as few technologies as possible that cover the cases well enough, and name the ones that are deliberately compromised.
 
-Prioritise by risk to primary processes first, then by cost of maintenance.
+Prioritise by risk to primary processes first, then by cost of maintenance. End with the three that should be dealt with first and why, and name those that should be left alone. A list where everything needs attention helps nobody.
 
 ## Reviewing an existing integration
 

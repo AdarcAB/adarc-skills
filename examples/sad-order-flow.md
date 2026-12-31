@@ -67,7 +67,7 @@ flowchart LR
   F -.->|failed messages| K[Customer service]
 ```
 
-The order function translates the web shop's order to the warehouse API and detects duplicates by order number.
+The order function translates the web shop's order to the warehouse API and detects duplicates by message ID.
 
 **Integrations**
 
@@ -86,7 +86,7 @@ The web shop runs in Azure. The warehouse system is hosted by its supplier and i
 <!-- sad:technology.target -->
 ### Target state
 
-Azure Service Bus and Azure Functions are added to the existing subscription, in the same region as the web shop. Everything is described as code and deployed with the web shop's pipeline. The hosting of the warehouse system does not change.
+Azure Service Bus, Azure Functions and Azure Key Vault are added to the existing subscription, in the same region as the web shop. Everything is described as code and deployed with the web shop's pipeline. The hosting of the warehouse system does not change.
 
 <!-- sad:security -->
 ## 5. Security
@@ -118,10 +118,23 @@ The web shop uses a static API key to the warehouse system. It is not known when
 
 | ID | Requirement | Level | Why this level | Asked for by | How it is verified |
 |---|---|---|---|---|---|
-| NFR-01 | Time from paid order to warehouse | 15 minutes, 99% of orders | Picking starts every half hour (Q-02) | Warehouse | Time per order in monitoring |
+| NFR-01 | Time from paid order to warehouse | 15 minutes for 99% of orders per month, except during stops within NFR-03 | Picking starts every half hour (Q-02) | Warehouse | Time per order in monitoring |
 | NFR-02 | Lost orders | None | Every order is paid | Finance | Count compared every night |
 | NFR-03 | Longest stop in the integration | 4 hours in the daytime | Orders wait in the queue, and picking catches up the same day | Warehouse | Recovery exercise before launch |
 | NFR-04 | Running cost | TBD | Must be lower than the cost of phone orders | Finance | Monthly follow-up |
+
+NFR-03 could be one hour, but that takes someone on call every evening. The warehouse gains nothing from it, since picking stops at night.
+
+<!-- sad:transition -->
+## From current to target state
+
+An order always goes one way, either directly or through the queue. If both were used for the same order, the warehouse could pick it twice.
+
+| Step | What works, and for whom | Who owns the information | Way back |
+|---|---|---|---|
+| 1. The queue runs beside the direct call | A small share of the orders goes through the queue, chosen when the customer pays. The rest go directly. | Web shop, as today | Set the share to zero. Orders already in the queue are still delivered. |
+| 2. All orders go through the queue | All customers can check out when the warehouse is down. | Web shop | As in step 1, as long as the direct call remains |
+| 3. The direct call and its key are removed | As in step 2 | Web shop | None. Done only after a whole campaign without failed checkouts. |
 
 <!-- sad:decisions -->
 ## Decisions, open questions and changes
@@ -140,6 +153,7 @@ The web shop uses a static API key to the warehouse system. It is not known when
 | Q-02 | Assumption: 15 minutes is fast enough. If not, the design still holds but monitoring must be stricter. | NFR-01 | Warehouse manager | Open |
 | Q-03 | When was the API key last changed, and who has it? | Security | Web shop team | Open |
 | Q-04 | What does the solution cost per month at normal and peak volume? | NFR-04 | Solution architect | Open |
+| Q-05 | Where does customer service see a failed order and send it again? The queue has no view made for them. | Application, D-01 | Customer service manager | Open |
 
 ### Change log
 

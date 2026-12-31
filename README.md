@@ -1,20 +1,21 @@
 # Adarc skills for architects
 
-Two skills for Claude that support the work of solution and integration architects. They help with documents, decisions and design, and leave the building to others. They come from [Adarc AB](https://adarc-web.onrender.com), an IT architecture company in Gothenburg, Sweden.
+Two skills for Claude that support the work of solution and integration architects. They help with documents, decisions and design, and leave the building to others. They come from [Adarc AB](https://adarc.se), an IT architecture company in Gothenburg, Sweden.
 
 | Skill | What it does |
 |---|---|
-| [solution-architecture-document](skills/solution-architecture-document/SKILL.md) | Writes a solution architecture document (SAD) and keeps it up to date. Business, information, application, technology, security and non-functional requirements, each with current state and target state. |
-| [integration-cube](skills/integration-cube/SKILL.md) | Helps you choose a design for an integration, based on three questions: master or transaction data, internal or external party, primary or supporting process. |
+| [solution-architecture-document](skills/solution-architecture-document/SKILL.md) | Writes a solution architecture document (SAD) and keeps it up to date. Business, information, application, technology, security and non-functional requirements, each with current state and target state. Reviews existing ones, above all for contradictions between the sections. |
+| [integration-cube](skills/integration-cube/SKILL.md) | Helps you choose a design for an integration, based on three questions: master or transaction data, internal or external party, primary or supporting process. Also gives an overview of many integrations. |
 
 They work on their own and together: the SAD lists the integrations, and the cube helps you design each one.
 
 ## Examples
 
-Both are about the same fictional company.
+All are about the same fictional company.
 
 - [A solution architecture document](examples/sad-order-flow.md)
 - [A decision about an integration](examples/integration-decision-order.md)
+- [An overview of nine integrations](examples/integration-overview.md), with what to do first and what to leave alone
 
 ## Install
 
@@ -34,6 +35,7 @@ Ask in your own words, in any language:
 - "Start a SAD for replacing our HR system. My notes are in `notes/`."
 - "Update the SAD with what we decided in this meeting."
 - "Which open questions in the SAD must be answered before the steering group meets?"
+- "Review this SAD before we send it to suppliers."
 - "How should we send price changes to our 40 resellers?"
 - "Here is a list of our integrations. Which ones are built in the wrong way?"
 

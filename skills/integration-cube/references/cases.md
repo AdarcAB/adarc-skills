@@ -2,16 +2,16 @@
 
 Each case has a name after a typical example. The examples are there to recognise the case, not to limit it.
 
-| Case | Data | Party | Process |
-|---|---|---|---|
-| [Customer register](#customer-register) | Master | Internal | Primary |
-| [Product catalogue](#product-catalogue) | Master | External | Primary |
-| [Employee register](#employee-register) | Master | Internal | Supporting |
-| [Exchange rate](#exchange-rate) | Master | External | Supporting |
-| [Order](#order) | Transaction | Internal | Primary |
-| [EDI order](#edi-order) | Transaction | External | Primary |
-| [Time report](#time-report) | Transaction | Internal | Supporting |
-| [Invoice](#invoice) | Transaction | External | Supporting |
+| Case | In Swedish | Data | Party | Process |
+|---|---|---|---|---|
+| [Customer register](#customer-register) | Kundregistret | Master | Internal | Primary |
+| [Product catalogue](#product-catalogue) | Produktkatalogen | Master | External | Primary |
+| [Employee register](#employee-register) | Personalregistret | Master | Internal | Supporting |
+| [Exchange rate](#exchange-rate) | Valutakursen | Master | External | Supporting |
+| [Order](#order) | Ordern | Transaction | Internal | Primary |
+| [EDI order](#edi-order) | EDI-ordern | Transaction | External | Primary |
+| [Time report](#time-report) | Tidrapporten | Transaction | Internal | Supporting |
+| [Invoice](#invoice) | Fakturan | Transaction | External | Supporting |
 
 ## Customer register
 
@@ -74,7 +74,7 @@ Each case has a name after a typical example. The examples are there to recognis
 **Often suits:** a message queue with retries and duplicate protection. An API call when the sender needs the answer to continue.
 
 **Think about**
-- The receiver must withstand the same message twice.
+- The receiver must withstand the same message twice. Recognise duplicates by an ID for the message, not for the order: an order and its cancellation share the order number.
 - Order can be wrong. A change may arrive before the order itself.
 - Saving in the own system and sending the message must not come apart. Consider a transactional outbox.
 - Alert on what the business notices, such as orders that have not arrived, and not only on technical errors.
